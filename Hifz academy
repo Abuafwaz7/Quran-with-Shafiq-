@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quran with Shafiq Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#f5f7f8;color:#222}
+header{
+background:linear-gradient(135deg,#063b2d,#0b6b59);
+padding:18px 7%;
+display:flex;justify-content:space-between;align-items:center;
+position:sticky;top:0;z-index:1000;color:white
+}
+.logo{font-size:28px;font-weight:700}
+nav a{color:white;text-decoration:none;margin-left:16px}
+.hero{
+height:95vh;
+background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('https://images.unsplash.com/photo-1512632578888-169bbbc64f33?q=80&w=1200');
+background-size:cover;background-position:center;
+display:flex;justify-content:center;align-items:center;text-align:center;
+color:white;padding:20px
+}
+.hero h1{font-size:56px}
+.hero p{max-width:760px;margin:15px auto 25px}
+.btn{
+display:inline-block;padding:14px 30px;
+background:#25D366;color:white;text-decoration:none;
+border-radius:40px;font-weight:600
+}
+section{padding:70px 7%}
+.title{text-align:center;color:#0b6b59;font-size:38px;margin-bottom:35px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
+.card{
+background:white;padding:25px;border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.08)
+}
+.card h3{color:#0b6b59;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.two img{width:100%;border-radius:20px}
+.teacher{
+background:white;padding:35px;border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.08);text-align:center
+}
+.teacher h3{color:#0b6b59}
+form{
+background:white;padding:30px;border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.08)
+}
+input,textarea,select{
+width:100%;padding:14px;margin:10px 0;border:1px solid #ccc;border-radius:10px
+}
+.submit{
+background:#0b6b59;color:white;border:none;
+padding:14px 25px;border-radius:30px;cursor:pointer
+}
+.contact{
+background:linear-gradient(135deg,#063b2d,#0b6b59);
+color:white;text-align:center;border-radius:25px;padding:45px
+}
+footer{background:#041711;color:#ddd;text-align:center;padding:20px}
+@media(max-width:850px){
+.two{grid-template-columns:1fr}
+.hero h1{font-size:40px}
+nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🕌 Quran with Shafiq Academy</div>
+<nav>
+<a href="#courses">Courses</a>
+<a href="#teacher">Teacher</a>
+<a href="#languages">Languages</a>
+<a href="#admission">Admission</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<h1>Quran with Shafiq Academy</h1>
+<p>Professional Online Quran & Islamic Education — Hifz, Tajweed, Nazra and Islamic Knowledge with guidance and dedication.</p>
+<a class="btn" href="https://wa.me/918309261891">Join on WhatsApp</a>
+</div>
+</section>
+
+<section id="courses">
+<h2 class="title">Our Courses</h2>
+<div class="cards">
+<div class="card"><h3>📖 Hifz-ul-Quran</h3><p>Memorization and revision planning.</p></div>
+<div class="card"><h3>🌙 Nazra Quran</h3><p>Correct Quran reading and fluency.</p></div>
+<div class="card"><h3>✨ Tajweed</h3><p>Rules of pronunciation and recitation.</p></div>
+<div class="card"><h3>📚 Islamic Knowledge</h3><p>Islamic teachings and deen understanding.</p></div>
+</div>
+</section>
+
+<section id="teacher">
+<h2 class="title">Our Teacher</h2>
+<div class="teacher">
+<h3>Hafiz Shafiq Ur Ahman</h3>
+<p><strong>Alim • Fazil</strong></p><br>
+<p>Dedicated Quran and Islamic educator committed to helping students learn Quran with understanding, discipline and care.</p>
+</div>
+</section>
+
+<section>
+<h2 class="title">Why Choose Us?</h2>
+<div class="two">
+<div>
+<p style="line-height:1.9">
+We provide a caring and professional online learning environment where students can learn Quran and Islamic studies comfortably from home with direct support and guidance.
+</p>
+</div>
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200">
+</div>
+</section>
+
+<section id="languages">
+<h2 class="title">Languages</h2>
+<div class="cards">
+<div class="card"><h3>Arabic</h3><p>Quranic learning and Islamic studies.</p></div>
+<div class="card"><h3>English</h3><p>International communication and teaching.</p></div>
+<div class="card"><h3>Urdu</h3><p>Easy understanding for Urdu-speaking students.</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="title">Video Classes</h2>
+<div class="card" style="text-align:center">
+<p>📹 Add YouTube lectures or academy videos here.</p>
+</div>
+</section>
+
+<section>
+<h2 class="title">Student Reviews</h2>
+<div class="cards">
+<div class="card">⭐ Excellent teaching and easy online learning.</div>
+<div class="card">⭐ Good Tajweed and Hifz support.</div>
+<div class="card">⭐ Caring and disciplined environment.</div>
+</div>
+</section>
+
+<section id="admission">
+<h2 class="title">Admission Form</h2>
+<form onsubmit="sendWhatsApp(); return false;">
+<input type="text" id="name" placeholder="Student Name" required>
+<input type="number" id="age" placeholder="Age" required>
+<select id="lang">
+<option>Arabic</option>
+<option>English</option>
+<option>Urdu</option>
+</select>
+<input type="text" id="course" placeholder="Course Interested In" required>
+<textarea id="msg" placeholder="Message"></textarea>
+<button class="submit">Submit on WhatsApp</button>
+</form>
+</section>
+
+<section id="contact">
+<div class="contact">
+<h2>Contact Us</h2>
+<p>WhatsApp Direct Admission & Guidance</p><br>
+<a class="btn" href="https://wa.me/918309261891">WhatsApp Now</a>
+<p style="margin-top:20px">📱 +91 8309261891</p>
+<p>🌐 Ready for Hosting & Domain Setup</p>
+</div>
+</section>
+
+<footer>
+© 2026 Quran with Shafiq Academy | Premium Islamic Academy Website
+</footer>
+
+<script>
+function sendWhatsApp(){
+let n=document.getElementById("name").value;
+let a=document.getElementById("age").value;
+let l=document.getElementById("lang").value;
+let c=document.getElementById("course").value;
+let m=document.getElementById("msg").value;
+let text=`Assalamu Alaikum%0AStudent Name: ${n}%0AAge: ${a}%0ALanguage: ${l}%0ACourse: ${c}%0AMessage: ${m}`;
+window.open("https://wa.me/918309261891?text="+text,"_blank");
+}
+</script>
+
+</body>
+</html>
