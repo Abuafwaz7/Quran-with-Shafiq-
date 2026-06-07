@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#0a5c36">
+  <title>Learn Qur'an With Shafiq Academy | Complete Digital Islamic Library</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --emerald-deep: #0a4a2c;
+      --emerald: #0d6b3d;
+      --emerald-light: #1a8a54;
+      --gold: #c9a23b;
+      --gold-light: #e0c16c;
+      --white: #ffffff;
+      --off-white: #f9f7f2;
+      --cream: #fdf8ee;
+      --dark-bg: #1a1f1c;
+      --dark-card: #252b27;
+      --dark-surface: #2d3530;
+      --text-dark: #2c3a2f;
+      --text-light: #5a6b5e;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 28px rgba(0,0,0,0.1);
+      --shadow-lg: 0 20px 45px rgba(0,0,0,0.15);
+      --shadow-gold: 0 10px 30px rgba(201,162,59,0.3);
+      --radius-sm: 14px;
+      --radius-md: 22px;
+      --radius-lg: 32px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-heading: 'Georgia', 'Times New Roman', serif;
+      --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-arabic: 'Traditional Arabic', 'Scheherazade New', 'Amiri', serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(160deg, #f5f0e8 0%, #fefcf7 30%, #f0ede4 100%);
+      color: var(--text-dark);
+      line-height: 1.7;
+      min-height: 100vh;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(160deg, #1a1f1c 0%, #1e2420 30%, #151a17 100%);
+      color: #e0e5dd;
+    }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ===== HEADER ===== */
+    .main-header {
+      background: linear-gradient(135deg, #0a4a2c 0%, #0d6b3d 40%, #0a5c36 100%);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(201,162,59,0.25);
+    }
+
+    .main-header::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(201,162,59,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 1;
+    }
+
+    .logo-circle {
+      background: var(--gold);
+      color: #0a4a2c;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 8px 20px rgba(201,162,59,0.5);
+      border: 2px solid #fff;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: #fff;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .brand-text .tagline {
+      font-size: 0.8rem;
+      color: #e0c16c;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255,255,255,0.12);
+      border-radius: 40px;
+      padding: 4px;
+      gap: 2px;
+      backdrop-filter: blur(10px);
+    }
+
+    .lang-btn {
+      padding: 7px 14px;
+      border-radius: 30px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.8rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #0a4a2c;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(201,162,59,0.5);
+    }
+
+    .dark-toggle {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .dark-toggle:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .whatsapp-btn {
+      background: #25D366;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(37,211,102,0.4);
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .whatsapp-btn:hover {
+      background: #128C7E;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(18,140,126,0.5);
+    }
+
+    /* ===== NAVIGATION TABS ===== */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0;
+      scrollbar-width: thin;
+    }
+
+    .nav-tab {
+      padding: 10px 20px;
+      border-radius: 30px;
+      background: #fff;
+      border: 1px solid #e0d9c8;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      white-space: nowrap;
+      color: var(--text-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    body.dark-mode .nav-tab {
+      background: var(--dark-card);
+      border-color: #3a453d;
+      color: #d0d7cf;
+    }
+
+    .nav-tab.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+      box-shadow: 0 6px 18px rgba(13,107,61,0.4);
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      display: none;
+      animation: fadeSlide 0.4s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      border: 1px solid #ede6d7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    body.dark-mode .card {
+      background: var(--dark-card);
+      border-color: #3a453d;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold-light);
+    }
+
+    .card-icon {
+      font-size: 2.6rem;
+      color: var(--emerald);
+      margin-bottom: 10px;
+      background: #f0f7f2;
+      padding: 16px;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    body.dark-mode .card-icon {
+      background: #2d3d30;
+      color: #5fba7a;
+    }
+
+    .card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      margin: 6px 0;
+      color: var(--emerald-deep);
+    }
+
+    body.dark-mode .card h3 {
+      color: #c5d6c9;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(10,74,44,0.35);
+    }
+
+    .btn-primary:hover {
+      background: #0f7a45;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1a1a1a;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-gold:hover {
+      background: #d4af4a;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--emerald);
+      color: var(--emerald);
+    }
+
+    body.dark-mode .btn-outline {
+      border-color: #5fba7a;
+      color: #8fd4a0;
+    }
+
+    /* ===== MODAL OVERLAY FOR BOOKS/AUDIO/VIDEO ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fffdf8;
+      border-radius: 28px;
+      width: 95%;
+      max-width: 1000px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+      overflow: hidden;
+      border: 3px solid var(--gold);
+    }
+
+    body.dark-mode .modal-content {
+      background: #1e2420;
+      border-color: #5fba7a;
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #0a4a2c, #0d6b3d);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+    }
+
+    .close-modal {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+
+    .close-modal:hover {
+      background: rgba(255,255,255,0.4);
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .book-reader {
+      background: #fefcf6;
+      padding: 30px;
+      border-radius: 16px;
+      border: 2px solid #e8dfc8;
+      font-family: var(--font-arabic);
+      font-size: 1.4rem;
+      line-height: 2.4;
+      text-align: right;
+      direction: rtl;
+      max-height: 55vh;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      color: #1a1a1a;
+    }
+
+    body.dark-mode .book-reader {
+      background: #2d3530;
+      border-color: #4a5548;
+      color: #e8e4d8;
+    }
+
+    .book-reader.english {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .audio-player-bar {
+      background: #f0f7f2;
+      border-radius: 40px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    body.dark-mode .audio-player-bar {
+      background: #2d3d30;
+    }
+
+    .audio-player-bar audio {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Hero */
+    .hero-section {
+      background: linear-gradient(105deg, #fef9ef 0%, #fdf6e8 50%, #faf3e0 100%);
+      border-radius: var(--radius-lg);
+      padding: 35px 25px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #e5d9bc;
+    }
+
+    body.dark-mode .hero-section {
+      background: linear-gradient(105deg, #232b25 0%, #1e2620 50%, #1a211b 100%);
+      border-color: #3a4538;
+    }
+
+    .hero-text h2 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--emerald-deep);
+    }
+
+    body.dark-mode .hero-text h2 {
+      color: #c9d9c8;
+    }
+
+    .hero-text .sub {
+      font-size: 1rem;
+      color: #6b7a68;
+      margin: 8px 0 16px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Fee table */
+    .fee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .fee-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      border: 2px solid #e8dfc8;
+    }
+
+    body.dark-mode .fee-card {
+      background: var(--dark-card);
+      border-color: #4a5548;
+    }
+
+    .fee-card .price {
+      font-size: 2rem;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* WhatsApp float */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 50px;
+      padding: 14px 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+      box-shadow: 0 12px 28px rgba(37,211,102,0.5);
+      text-decoration: none;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.6); }
+      70% { box-shadow: 0 0 0 18px rgba(37,211,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #7a8a78;
+      font-size: 0.85rem;
+      border-top: 1px solid #e0d9c8;
+      margin-top: 15px;
+    }
+
+    body.dark-mode footer {
+      border-color: #3a4538;
+      color: #9aaa98;
+    }
+
+    @media (max-width: 700px) {
+      .brand-text h1 {
+        font-size: 1.2rem;
+      }
+      .hero-text h2 {
+        font-size: 1.5rem;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c9a23b;
+      border-radius: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin: 2px;
+    }
+    .badge-pdf { background: #fef3c7; color: #92400e; }
+    .badge-audio { background: #dbeafe; color: #1e40af; }
+    .badge-video { background: #fce7f3; color: #9d174d; }
+  </style>
+</head>
+<body>
+<div class="app-container" id="app">
+  <!-- ===== HEADER ===== -->
+  <header class="main-header">
+    <div class="brand-area">
+      <div class="logo-circle"><i class="fas fa-book-open"></i></div>
+      <div class="brand-text">
+        <h1>Learn Qur'an With Shafiq Academy</h1>
+        <div class="tagline"><i class="fas fa-star"></i> Learn Qur'an, Live Qur'an, Spread Qur'an <i class="fas fa-star"></i></div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="lang-switch">
+        <button v-for="lang in languages" :key="lang.code" 
+                :class="['lang-btn', { active: currentLang === lang.code }]"
+                @click="setLanguage(lang.code)">{{ lang.label }}</button>
+      </div>
+      <button class="dark-toggle" @click="toggleDarkMode" :title="darkMode ? 'Light Mode' : 'Dark Mode'">
+        <i :class="darkMode ? 'fas fa-sun' : 'fas fa-moon'"></i>
+      </button>
+      <a :href="whatsappLink" target="_blank" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i> {{ t('joinWhatsApp') }}
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-tabs">
+    <button v-for="tab in tabs" :key="tab.id" 
+            :class="['nav-tab', { active: activeTab === tab.id }]"
+            @click="activeTab = tab.id">{{ t(tab.labelKey) }}</button>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <div class="section" :class="{ active: activeTab === 'home' }">
+    <div class="hero-section">
+      <div class="hero-text">
+        <h2>{{ t('heroTitle') }}</h2>
+        <p class="sub">{{ t('heroSub') }}</p>
+        <div class="hero-cta">
+          <a :href="whatsappLink" target="_blank" class="btn btn-primary"><i class="fas fa-user-plus"></i> {{ t('startLearning') }}</a>
+          <a :href="whatsappLink" target="_blank" class="btn btn-gold"><i class="fab fa-whatsapp"></i> {{ t('freeTrial') }}</a>
+        </div>
+      </div>
+      <div style="font-size: 6rem; opacity: 0.6;">🕌📖</div>
+    </div>
+    <br>
+    <div class="card-grid">
+      <div class="card" v-for="course in courses" :key="course.id" @click="openBookModal(course)">
+        <div class="card-icon"><i :class="course.icon"></i></div>
+        <h3>{{ t(course.titleKey) }}</h3>
+        <p>{{ t(course.descKey) }}</p>
+        <span class="badge" :class="course.badgeClass">{{ course.type }}</span>
+        <button class="btn btn-outline" style="margin-top:8px;">{{ t('openNow') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NOORANI QAIDA ===== -->
+  <div class="section" :class="{ active: activeTab === 'noorani' }">
+    <h2 style="margin-bottom:16px;"><i class="fas fa-book" style="color:#c9a23b;"></i> {{ t('nooraniQaida') }}</h2>
+    <div class="card-grid">
+      <div class="card" v-for="item in nooraniBooks" :key="item.id" @click="openBookModal(item)">
+        <div class="card-icon"><i :class="item.icon"></i></div>
+        <h3>{{ t(item.titleKey) }}</h3>
+        <p>{{ t(item.descKey) }}</p>
+        <span class="badge" :class="item.badgeClass">{{ item.type }}</span>
+        <button class="btn btn-primary" style="margin-top:8px;">{{ t('openNow') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MUSHAF ===== -->
+  <div class="section" :class="{ active: activeTab === 'mushaf' }">
+    <h2 style="margin-bottom:16px;"><i class="fas fa-quran" style="color:#c9a23b;"></i> {{ t('mushafQuran') }}</h2>
+    <div class="card-grid">
+      <div class="card" v-for="item in mushafBooks" :key="item.id" @click="openBookModal(item)">
+        <div class="card-icon"><i :class="item.icon"></i></div>
+        <h3>{{ t(item.titleKey) }}</h3>
+        <p>{{ t(item.descKey) }}</p>
+        <span class="badge" :class="item.badgeClass">{{ item.type }}</span>
+        <button class="btn btn-gold" style="margin-top:8px;">{{ t('openNow') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAJWEED ===== -->
+  <div class="section" :class="{ active: activeTab === 'tajweed' }">
+    <h2 style="margin-bottom:16px;"><i class="fas fa-microphone-alt" style="color:#c9a23b;"></i> {{ t('tajweedLearning') }}</h2>
+    <div class="card-grid">
+      <div class="card" v-for="item in tajweedBooks" :key="item.id" @click="openBookModal(item)">
+        <div class="card-icon"><i :class="item.icon"></i></div>
+        <h3>{{ t(item.titleKey) }}</h3>
+        <p>{{ t(item.descKey) }}</p>
+        <span class="badge" :class="item.badgeClass">{{ item.type }}</span>
+        <button class="btn btn-outline" style="margin-top:8px;">{{ t('openNow') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HIFZ PROGRAM ===== -->
+  <div class="section" :class="{ active: activeTab === 'hifz' }">
+    <h2 style="margin-bottom:16px;"><i class="fas fa-brain" style="color:#c9a23b;"></i> {{ t('hifzProgram') }}</h2>
+    <div class="card-grid">
+      <div class="card" v-for="item in hifzResources" :key="item.id" @click="openBookModal(item)">
+        <div class="card-icon"><i :class="item.icon"></i></div>
+        <h3>{{ t(item.titleKey) }}</h3>
+        <p>{{ t(item.descKey) }}</p>
+        <span class="badge" :class="item.badgeClass">{{ item.type }}</span>
+        <button class="btn btn-primary" style="margin-top:8px;">{{ t('openNow') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ISLAMIC LIBRARY ===== -->
+  <div class="section" :class="{ active: activeTab === 'library' }">
+    <h2 style="margin-bottom:16px;"><i class="fas fa-bookmark" style="color:#c9a23b;"></i> {{ t('islamicLibrary') }}</h2>
+    <div class="card-grid">
+      <div class="card" v-for="item in libraryBooks" :key="item.id" @click="openBookModal(item)">
+        <div class="card-icon"><i :class="item.icon"></i></div>
+        <h3>{{ t(item.titleKey) }}</h3>
+        <p>{{ t(item.descKey) }}</p>
+        <span class="badge" :class="item.badgeClass">{{ item.type }}</span>
+        <button class="btn btn-gold" style="margin-top:8px;">{{ t('openNow') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TRANSLATION & TAFSEER ===== -->
+  <div class="section" :class="{ active: activeTab === 'tafseer' }">
+    <h2 style="margin-bottom:16px;"><i class="fas fa-language" style="color:#c9a23b;"></i> {{ t('translationTafseer') }}</h2>
+    <div class="card-grid">
+      <div class="card" v-for="item in tafseerBooks" :key="item.id" @click="openBookModal(item)">
+        <div class="card-icon"><i :class="item.icon"></i></div>
+        <h3>{{ t(item.titleKey) }}</h3>
+        <p>{{ t(item.descKey) }}</p>
+        <span class="badge" :class="item.badgeClass">{{ item.type }}</span>
+        <button class="btn btn-outline" style="margin-top:8px;">{{ t('openNow') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== AUDIO QURAN ===== -->
+  <div class="section" :class="{ active: activeTab === 'audio' }">
+    <h2 style="margin-bottom:16px;"><i class="fas fa-headphones" style="color:#c9a23b;"></i> {{ t('audioQuran') }}</h2>
+    <div class="card-grid">
+      <div class="card" v-for="item in audioResources" :key="item.id" @click="openBookModal(item)">
+        <div class="card-icon"><i :class="item.icon"></i></div>
+        <h3>{{ t(item.titleKey) }}</h3>
+        <p>{{ t(item.descKey) }}</p>
+        <span class="badge" :class="item.badgeClass">{{ item.type }}</span>
+        <button class="btn btn-primary" style="margin-top:8px;">{{ t('playNow') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VIDEO ACADEMY ===== -->
+  <div class="section" :class="{ active: activeTab === 'video' }">
+    <h2 style="margin-bottom:16px;"><i class="fas fa-video" style="color:#c9a23b;"></i> {{ t('videoAcademy') }}</h2>
+    <div class="card-grid">
+      <div class="card" v-for="item in videoResources" :key="item.id" @click="openBookModal(item)">
+        <div class="card-icon"><i :class="item.icon"></i></div>
+        <h3>{{ t(item.titleKey) }}</h3>
+        <p>{{ t(item.descKey) }}</p>
+        <span class="badge" :class="item.badgeClass">{{ item.type }}</span>
+        <button class="btn btn-gold" style="margin-top:8px;">{{ t('watchNow') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FEES ===== -->
+  <div class="section" :class="{ active: activeTab === 'fees' }">
+    <h2 style="margin-bottom:16px;"><i class="fas fa-tags" style="color:#c9a23b;"></i> {{ t('feesAdmission') }}</h2>
+    <div class="fee-grid">
+      <div class="fee-card"><h3>{{ t('basicCourse') }}</h3><div class="price">₹499</div><p>/{{ t('month') }}</p><p>{{ t('basicDesc') }}</p><a :href="whatsappLink" target="_blank" class="btn btn-primary">{{ t('joinNow') }}</a></div>
+      <div class="fee-card"><h3>{{ t('hifzCourse') }}</h3><div class="price">₹899</div><p>/{{ t('month') }}</p><p>{{ t('hifzFeeDesc') }}</p><a :href="whatsappLink" target="_blank" class="btn btn-gold">{{ t('enrollHifz') }}</a></div>
+      <div class="fee-card"><h3>{{ t('familyPlan') }}</h3><div class="price">₹1299</div><p>/{{ t('month') }}</p><p>{{ t('familyDesc') }}</p><a :href="whatsappLink" target="_blank" class="btn btn-outline">{{ t('familyEnroll') }}</a></div>
+    </div>
+  </div>
+
+  <!-- ===== PARENT DASHBOARD ===== -->
+  <div class="section" :class="{ active: activeTab === 'parent' }">
+    <h2 style="margin-bottom:16px;"><i class="fas fa-users" style="color:#c9a23b;"></i> {{ t('parentDashboard') }}</h2>
+    <div class="card-grid">
+      <div class="card" @click="openBookModal({ type: 'pdf', content: parentProgressContent })">
+        <div class="card-icon"><i class="fas fa-child"></i></div>
+        <h3>{{ t('childProgress') }}</h3>
+        <p>{{ t('childProgressDesc') }}</p>
+        <button class="btn btn-primary">{{ t('viewProgress') }}</button>
+      </div>
+      <div class="card" @click="openBookModal({ type: 'pdf', content: attendanceContent })">
+        <div class="card-icon"><i class="fas fa-clipboard-check"></i></div>
+        <h3>{{ t('attendanceReport') }}</h3>
+        <p>{{ t('attendanceDesc') }}</p>
+        <button class="btn btn-gold">{{ t('checkAttendance') }}</button>
+      </div>
+      <div class="card" @click="openBookModal({ type: 'pdf', content: feedbackContent })">
+        <div class="card-icon"><i class="fas fa-comment-dots"></i></div>
+        <h3>{{ t('teacherFeedback') }}</h3>
+        <p>{{ t('feedbackDesc') }}</p>
+        <button class="btn btn-outline">{{ t('getFeedback') }}</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Learn Qur'an With Shafiq Academy | Hafiz Shafiq Ur Rahman (Alim, Fazil) | <i class="fab fa-whatsapp"></i> +91 8309261891</p>
+    <p style="margin-top:4px;"><i class="fas fa-quote-right"></i> {{ t('footerQuote') }} <i class="fas fa-quote-left"></i></p>
+  </footer>
+</div>
+
+<!-- ===== MODAL FOR READING BOOKS / AUDIO / VIDEO ===== -->
+<div class="modal-overlay" id="bookModal" @click.self="closeModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>{{ modalTitle }}</h2>
+      <button class="close-modal" @click="closeModal"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <!-- Dynamic content injected by Vue -->
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp floating button -->
+<a :href="whatsappLink" target="_blank" class="whatsapp-float">
+  <i class="fab fa-whatsapp fa-lg"></i> {{ t('floatText') }}
+</a>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script>
+  const { createApp } = Vue;
+
+  createApp({
+    data() {
+      return {
+        darkMode: false,
+        currentLang: 'en',
+        activeTab: 'home',
+        modalTitle: '',
+        modalContent: '',
+        modalType: 'pdf', // pdf, audio, video
+        languages: [
+          { code: 'en', label: 'English' },
+          { code: 'ur', label: 'اردو' },
+          { code: 'ar', label: 'العربية' },
+          { code: 'hi', label: 'हिन्दी' }
+        ],
+        tabs: [
+          { id: 'home', labelKey: 'home' },
+          { id: 'noorani', labelKey: 'nooraniQaida' },
+          { id: 'mushaf', labelKey: 'mushaf' },
+          { id: 'tajweed', labelKey: 'tajweed' },
+          { id: 'hifz', labelKey: 'hifz' },
+          { id: 'library', labelKey: 'library' },
+          { id: 'tafseer', labelKey: 'tafseer' },
+          { id: 'audio', labelKey: 'audio' },
+          { id: 'video', labelKey: 'video' },
+          { id: 'fees', labelKey: 'fees' },
+          { id: 'parent', labelKey: 'parent' }
+        ],
+        // Home courses
+        courses: [
+          { id: 'noorani-main', icon: 'fas fa-book', titleKey: 'nooraniQaida', descKey: 'nooraniDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'nooraniQaidaFull' },
+          { id: 'mushaf-main', icon: 'fas fa-quran', titleKey: 'mushafQuran', descKey: 'mushafDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'mushafFull' },
+          { id: 'tajweed-main', icon: 'fas fa-microphone-alt', titleKey: 'tajweedLearning', descKey: 'tajweedDesc', type: 'PDF+Audio', badgeClass: 'badge-audio', content: 'tajweedBook' },
+          { id: 'hifz-main', icon: 'fas fa-brain', titleKey: 'hifzProgram', descKey: 'hifzDesc', type: 'Video', badgeClass: 'badge-video', content: 'hifzVideo' }
+        ],
+        // Noorani Qaida books
+        nooraniBooks: [
+          { id: 'noorani-pdf', icon: 'fas fa-file-pdf', titleKey: 'fullQaidaPDF', descKey: 'qaidaDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'nooraniQaidaFull' },
+          { id: 'noorani-audio', icon: 'fas fa-headphones', titleKey: 'audioPronounce', descKey: 'audioPronounceDesc', type: 'Audio', badgeClass: 'badge-audio', content: 'nooraniAudio' },
+          { id: 'noorani-video', icon: 'fas fa-video', titleKey: 'nooraniVideos', descKey: 'nooraniVidDesc', type: 'Video', badgeClass: 'badge-video', content: 'nooraniVideo' }
+        ],
+        // Mushaf books
+        mushafBooks: [
+          { id: 'mushaf-hafizi', icon: 'fas fa-book-open', titleKey: 'hafiziMushaf', descKey: 'hafiziDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'mushafHafizi' },
+          { id: 'mushaf-indopak', icon: 'fas fa-language', titleKey: 'indoPakScript', descKey: 'indoPakDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'mushafIndoPak' },
+          { id: 'mushaf-audio', icon: 'fas fa-play-circle', titleKey: 'audioQuran', descKey: 'surahListDesc', type: 'Audio', badgeClass: 'badge-audio', content: 'quranAudio' }
+        ],
+        // Tajweed books
+        tajweedBooks: [
+          { id: 'tajweed-makharij', icon: 'fas fa-mouth', titleKey: 'makharij', descKey: 'makharijDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'makharijBook' },
+          { id: 'tajweed-madd', icon: 'fas fa-wave-square', titleKey: 'madd', descKey: 'maddDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'maddBook' },
+          { id: 'tajweed-audio', icon: 'fas fa-headphones', titleKey: 'tajweedLearning', descKey: 'tajweedDesc', type: 'Audio', badgeClass: 'badge-audio', content: 'tajweedAudio' }
+        ],
+        // Hifz resources
+        hifzResources: [
+          { id: 'hifz-tracker', icon: 'fas fa-calendar-check', titleKey: 'dailyTracker', descKey: 'trackerDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'hifzTracker' },
+          { id: 'hifz-video', icon: 'fas fa-video', titleKey: 'hifzProgram', descKey: 'hifzDesc', type: 'Video', badgeClass: 'badge-video', content: 'hifzVideo' },
+          { id: 'hifz-audio', icon: 'fas fa-headphones', titleKey: 'audioQuran', descKey: 'surahListDesc', type: 'Audio', badgeClass: 'badge-audio', content: 'hifzAudio' }
+        ],
+        // Islamic library books
+        libraryBooks: [
+          { id: 'aqeedah-book', icon: 'fas fa-star', titleKey: 'aqeedah', descKey: 'aqeedahDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'aqeedahContent' },
+          { id: 'fiqh-book', icon: 'fas fa-gavel', titleKey: 'fiqh', descKey: 'fiqhDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'fiqhContent' },
+          { id: 'seerah-book', icon: 'fas fa-history', titleKey: 'seerah', descKey: 'seerahDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'seerahContent' },
+          { id: 'hadith-book', icon: 'fas fa-scroll', titleKey: 'hadith', descKey: 'hadithDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'hadithContent' },
+          { id: 'duas-book', icon: 'fas fa-hands-praying', titleKey: 'duas', descKey: 'duasDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'duasContent' }
+        ],
+        // Tafseer books
+        tafseerBooks: [
+          { id: 'tafseer-urdu', icon: 'fas fa-globe-asia', titleKey: 'urduTranslation', descKey: 'urduTransDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'urduTafseer' },
+          { id: 'tafseer-english', icon: 'fas fa-globe', titleKey: 'englishTranslation', descKey: 'engTransDesc', type: 'PDF', badgeClass: 'badge-pdf', content: 'englishTafseer' },
+          { id: 'tafseer-audio', icon: 'fas fa-headphones', titleKey: 'tafseerBooks', descKey: 'tafseerDesc', type: 'Audio', badgeClass: 'badge-audio', content: 'tafseerAudio' }
+        ],
+        // Audio resources
+        audioResources: [
+          { id: 'audio-surah-list', icon: 'fas fa-list', titleKey: 'surahList', descKey: 'surahListDesc', type: 'Audio', badgeClass: 'badge-audio', content: 'surahAudioList' },
+          { id: 'audio-download', icon: 'fas fa-download', titleKey: 'downloadAudio', descKey: 'downloadDesc', type: 'Audio', badgeClass: 'badge-audio', content: 'downloadAudioContent' },
+          { id: 'audio-sleep', icon: 'fas fa-moon', titleKey: 'sleepTimer', descKey: 'sleepTimerDesc', type: 'Audio', badgeClass: 'badge-audio', content: 'sleepTimerAudio' }
+        ],
+        // Video resources
+        videoResources: [
+          { id: 'video-noorani', icon: 'fas fa-chalkboard-teacher', titleKey: 'nooraniVideos', descKey: 'nooraniVidDesc', type: 'Video', badgeClass: 'badge-video', content: 'nooraniVideoFull' },
+          { id: 'video-tajweed', icon: 'fas fa-microphone', titleKey: 'tajweedVideos', descKey: 'tajweedVidDesc', type: 'Video', badgeClass: 'badge-video', content: 'tajweedVideoFull' },
+          { id: 'video-kids', icon: 'fas fa-child', titleKey: 'kidsClasses', descKey: 'kidsClassDesc', type: 'Video', badgeClass: 'badge-video', content: 'kidsVideo' }
+        ],
+        // Parent dashboard content
+        parentProgressContent: 'parentProgress',
+        attendanceContent: 'attendance',
+        feedbackContent: 'feedback',
+        // Book contents database
+        bookContents: {
+          nooraniQaidaFull: {
+            type: 'pdf',
+            title: 'Noorani Qaida - Complete',
+            text: `بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n\nNoorani Qaida - Foundation of Quran Reading\n\nLesson 1: Arabic Alphabets\nا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي\n\nLesson 2: Joint Letters\nبَا تَا ثَا جَا حَا خَا\n\nLesson 3: Harakat (Vowels)\nبَ بِ بُ\n\nLesson 4: Tanween\nبًا بٍ بٌ\n\nLesson 5: Madd Letters\nا و ي\n\n[Complete Noorani Qaida Book - Contact academy for full PDF]`
+          },
+          mushafFull: {
+            type: 'pdf',
+            title: 'Al-Quran Al-Kareem',
+            text: `بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n\nسُورَةُ الْفَاتِحَة\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿١﴾ الرَّحْمَنِ الرَّحِيمِ ﴿٢﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٣﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٤﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٥﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٦﴾\n\n[Complete Mushaf - 15 Line Hafizi Quran available]`
+          },
+          tajweedBook: {
+            type: 'pdf',
+            title: 'Tajweed Rules Guide',
+            text: `TAJWEED RULES - The Art of Quranic Recitation\n\n1. MAKHARIJ (Articulation Points)\n• Al-Halq (Throat): ء ه\n• Al-Lisan (Tongue): ت د ط\n• Ash-Shafatain (Lips): ب م و\n\n2. MADD (Elongation)\n• Madd Tabee'i: 2 counts\n• Madd Far'i: 4-6 counts\n\n3. GHUNNAH (Nasalization)\n• Occurs with ن and م\n• Duration: 2 counts\n\n4. QALQALAH (Echo)\n• Letters: ق ط ب ج د\n\n[Complete Tajweed book with color coding]`
+          },
+          makharijBook: {
+            type: 'pdf',
+            title: 'Makharij Al-Huroof',
+            text: `MAKHARIJ AL-HUROOF - Points of Articulation\n\n1. AL-JAWF (Oral Cavity)\n   - Madd letters: ا و ي\n\n2. AL-HALQ (Throat)\n   - Deepest: ء ه\n   - Middle: ع ح\n   - Closest: غ خ\n\n3. AL-LISAN (Tongue)\n   - Back: ق ك\n   - Middle: ج ش ي\n   - Tip: ت د ط\n\n4. ASH-SHAFATAIN (Lips)\n   - ب م و\n   - ف with teeth\n\n5. AL-KHAYSHUM (Nasal)\n   - Ghunnah sounds`
+          },
+          maddBook: {
+            type: 'pdf',
+            title: 'Rules of Madd',
+            text: `MADD RULES - Elongation in Quran\n\nMADD TABEE'I (Natural Madd)\n• Duration: 2 harakat\n• Letters: ا و ي\n\nMADD FAR'I (Secondary Madd)\n1. Madd Muttasil: 4-5 counts\n2. Madd Munfasil: 4-5 counts\n3. Madd Laazim: 6 counts\n4. Madd 'Aarid: 2-4-6 counts\n5. Madd Leen: 2-4-6 counts\n\n[Practice exercises included]`
+          },
+          mushafHafizi: {
+            type: 'pdf',
+            title: 'Hafizi Mushaf (15 Line)',
+            text: `HAFIZI MUSHAF - 15 Line Quran\n\nSpecial format for Hifz students\n• Each page ends with an Ayah\n• 15 lines per page\n• Clear IndoPak script\n• Page numbers for tracking\n\nسُورَةُ الْبَقَرَة - Page 2\nالم ﴿١﴾ ذَلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ...\n\n[Complete 15 Line Mushaf available]`
+          },
+          mushafIndoPak: {
+            type: 'pdf',
+            title: 'IndoPak Script Quran',
+            text: `INDO-PAK SCRIPT QURAN\n\nPopular in India, Pakistan, Bangladesh\n• Nastaliq style script\n• 13-16 lines per page\n• Easy to read for South Asian students\n\n[Complete IndoPak Mushaf available]`
+          },
+          aqeedahContent: {
+            type: 'pdf',
+            title: 'Aqeedah - Islamic Creed',
+            text: `AQEEDAH - Islamic Belief System\n\n1. Belief in Allah\n   • Tawheed - Oneness of Allah\n   • Names and Attributes\n\n2. Belief in Angels\n   • Jibreel, Mikaeel, Israfil, Azrael\n\n3. Belief in Divine Books\n   • Quran, Torah, Injeel, Zabur\n\n4. Belief in Messengers\n   • 25 Prophets mentioned in Quran\n\n5. Belief in Day of Judgment\n\n6. Belief in Qadr (Divine Decree)\n\n[Complete Aqeedah book series]`
+          },
+          fiqhContent: {
+            type: 'pdf',
+            title: 'Fiqh - Islamic Jurisprudence',
+            text: `FIQH - Understanding Islamic Law\n\nTAHARAH (Purification)\n• Wudu steps and conditions\n• Ghusl method\n• Tayammum\n\nSALAH (Prayer)\n• Five daily prayers\n• Conditions and pillars\n• Sunnah and Nafl\n\nZAKAH (Charity)\n• Nisab and calculation\n\nSAWM (Fasting)\n• Ramadan rules\n\nHAJJ (Pilgrimage)\n• Types and rituals\n\n[Complete Fiqh manual]`
+          },
+          seerahContent: {
+            type: 'pdf',
+            title: 'Seerah - Prophetic Biography',
+            text: `SEERAH OF PROPHET MUHAMMAD ﷺ\n\nEARLY LIFE\n• Born in Makkah, Year of Elephant\n• Father: Abdullah, Mother: Aminah\n• Nickname: Al-Ameen (Trustworthy)\n\nPROPHETHOOD\n• First revelation in Cave Hira\n• 23 years of prophethood\n\nMAKKAH PERIOD\n• 13 years of dawah\n• Migration to Abyssinia\n\nMADINAH PERIOD\n• Hijrah to Madinah\n• Battles and treaties\n• Farewell Pilgrimage\n\n[Detailed Seerah with references]`
+          },
+          hadithContent: {
+            type: 'pdf',
+            title: 'Hadith Collection',
+            text: `HADITH - Prophetic Traditions\n\nSAHIH AL-BUKHARI\n• Most authentic hadith collection\n\n40 HADITH NAWAWI\n1. Actions are by intentions\n2. Islam, Iman, Ihsan\n3. Halal and Haram are clear\n\nSELECTED HADITH:\n"The best among you are those who learn the Quran and teach it." (Bukhari)\n\n"Seeking knowledge is obligatory upon every Muslim." (Ibn Majah)\n\n[Complete Hadith collections available]`
+          },
+          duasContent: {
+            type: 'pdf',
+            title: 'Daily Duas & Supplications',
+            text: `DAILY DUAS - Supplications from Quran & Sunnah\n\nMORNING DUA:\nأَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ\n\nEVENING DUA:\nأَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ\n\nBEFORE SLEEPING:\nبِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا\n\nAFTER WAKING:\nالْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا\n\nBEFORE EATING:\nبِسْمِ اللَّهِ\n\n[Complete Dua book with translation]`
+          },
+          urduTafseer: {
+            type: 'pdf',
+            title: 'Quran with Urdu Translation',
+            text: `QURAN WITH URDU TRANSLATION\n\nسورة الفاتحة\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\nتمام تعریفیں اللہ کے لیے ہیں جو تمام جہانوں کا رب ہے\n\nالرَّحْمَنِ الرَّحِيمِ\nبڑا مہربان نہایت رحم کرنے والا\n\nمَالِكِ يَوْمِ الدِّينِ\nروز جزا کا مالک ہے\n\n[Complete Urdu Translation by Maulana Fateh Muhammad Jalandhari]`
+          },
+          englishTafseer: {
+            type: 'pdf',
+            title: 'Quran with English Translation',
+            text: `THE NOBLE QURAN - English Translation\n\nSurah Al-Fatihah (The Opening)\n\nIn the name of Allah, the Most Gracious, the Most Merciful\n\nAll praise is due to Allah, Lord of the worlds\n\nThe Most Gracious, the Most Merciful\n\nMaster of the Day of Judgment\n\nIt is You we worship and You we ask for help\n\nGuide us to the straight path\n\nThe path of those upon whom You have bestowed favor\n\nNot of those who have evoked anger or of those who are astray\n\n[Complete English Translation - Saheeh International]`
+          },
+          hifzTracker: {
+            type: 'pdf',
+            title: 'Hifz Progress Tracker',
+            text: `HIFZ MEMORIZATION TRACKER\n\nStudent Name: _______________\nDate Started: _______________\n\nDAILY SABQ (New Lesson):\n• Today's Ayat: _______________\n• Pages: _______________\n\nSABQI (Recent Revision):\n• Last 7 days: _______________\n\nMANZIL (Old Revision):\n• Previous Juz: _______________\n\nWEEKLY PROGRESS:\nMon: ___ Tue: ___ Wed: ___ Thu: ___ Fri: ___ Sat: ___ Sun: ___\n\n[Download complete tracker PDF]`
+          },
+          parentProgress: {
+            type: 'pdf',
+            title: 'Student Progress Report',
+            text: `STUDENT PROGRESS REPORT\n\nStudent: [Name]\nTeacher: Hafiz Shafiq Ur Rahman\n\nCURRENT LEVEL:\n• Juz Memorized: 5/30\n• Tajweed Level: Intermediate\n• Daily Attendance: 95%\n\nRECENT ACHIEVEMENTS:\n✓ Completed Juz 5\n✓ Improved Makharij\n✓ Perfect attendance this month\n\nTEACHER NOTES:\n"Excellent progress. Keep up the good work!"\n\n[Detailed reports available on WhatsApp]`
+          },
+          attendance: {
+            type: 'pdf',
+            title: 'Attendance Report',
+            text: `ATTENDANCE REPORT - Current Month\n\nStudent: [Name]\nMonth: [Current]\n\nWEEK 1: ✓ ✓ ✓ ✓ ✓\nWEEK 2: ✓ ✓ ✓ ✓ ✓\nWEEK 3: ✓ ✓ ✓ ✓ ✓\nWEEK 4: ✓ ✓ ✓ ✓ ✓\n\nTOTAL DAYS: 20/20\nATTENDANCE RATE: 100%\n\nPUNCTUALITY: Excellent\n\n[Full attendance records]`
+          },
+          feedback: {
+            type: 'pdf',
+            title: 'Teacher Feedback',
+            text: `TEACHER FEEDBACK REPORT\n\nFROM: Hafiz Shafiq Ur Rahman\n\nSTUDENT STRENGTHS:\n• Excellent memorization ability\n• Good pronunciation\n• Regular and punctual\n\nAREAS FOR IMPROVEMENT:\n• Need more focus on Madd rules\n• Practice Ghunnah daily\n\nRECOMMENDATIONS:\n• Listen to Qari Mahmoud Khalil Al-Husary\n• Practice revision daily for 30 minutes\n\nNEXT MILESTONE: Complete Juz 6 by end of month`
+          },
+          // Audio contents
+          nooraniAudio: {
+            type: 'audio',
+            title: 'Noorani Qaida Audio Pronunciation',
+            audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+          },
+          quranAudio: {
+            type: 'audio',
+            title: 'Quran Recitation - Surah Al-Fatihah',
+            audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
+          },
+          tajweedAudio: {
+            type: 'audio',
+            title: 'Tajweed Practice Audio',
+            audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
+          },
+          hifzAudio: {
+            type: 'audio',
+            title: 'Hifz Revision Audio',
+            audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'
+          },
+          surahAudioList: {
+            type: 'audio',
+            title: 'Complete Quran Audio Library',
+            audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3'
+          },
+          downloadAudioContent: {
+            type: 'audio',
+            title: 'Download Quran Audio',
+            audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3'
+          },
+          sleepTimerAudio: {
+            type: 'audio',
+            title: 'Sleep Timer - Quran Recitation',
+            audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3'
+          },
+          tafseerAudio: {
+            type: 'audio',
+            title: 'Tafseer Audio Lectures',
+            audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3'
+          },
+          // Video contents
+          nooraniVideo: {
+            type: 'video',
+            title: 'Noorani Qaida Video Lesson',
+            videoId: 'dQw4w9WgXcQ'
+          },
+          nooraniVideoFull: {
+            type: 'video',
+            title: 'Complete Noorani Qaida Video Course',
+            videoId: 'dQw4w9WgXcQ'
+          },
+          hifzVideo: {
+            type: 'video',
+            title: 'Hifz Program Overview',
+            videoId: 'dQw4w9WgXcQ'
+          },
+          tajweedVideoFull: {
+            type: 'video',
+            title: 'Tajweed Rules Video Series',
+            videoId: 'dQw4w9WgXcQ'
+          },
+          kidsVideo: {
+            type: 'video',
+            title: 'Kids Quran Learning Videos',
+            videoId: 'dQw4w9WgXcQ'
+          }
+        },
+        translations: {
+          en: {
+            home: 'Home', nooraniQaida: 'Noorani Qaida', mushaf: 'Mushaf', tajweed: 'Tajweed',
+            hifz: 'Hifz', library: 'Library', tafseer: 'Tafseer', audio: 'Audio', video: 'Video',
+            fees: 'Fees', parent: 'Parent', joinWhatsApp: 'Join WhatsApp', heroTitle: 'Online Hifz, Tajweed & Islamic Learning',
+            heroSub: 'Learn Quran with Hafiz Shafiq Ur Rahman', startLearning: 'Start Learning', freeTrial: 'Free Trial',
+            enrollNow: 'Enroll Now', nooraniDesc: 'Foundation book for beginners', mushafDesc: 'Complete Holy Quran',
+            tajweedDesc: 'Rules of recitation', hifzDesc: 'Memorization program', fullQaidaPDF: 'Full Qaida PDF',
+            qaidaDesc: 'Complete Noorani Qaida book', openNow: 'Open Now', audioPronounce: 'Audio Pronunciation',
+            audioPronounceDesc: 'Listen to correct pronunciation', listen: 'Listen', practiceLetters: 'Letter Practice',
+            practiceDesc: 'Interactive letter practice', startPractice: 'Start Practice', mushafQuran: 'Mushaf / Holy Quran',
+            hafiziMushaf: 'Hafizi Mushaf', hafiziDesc: '15 line Hafizi Quran', openMushaf: 'Open Mushaf',
+            indoPakScript: 'IndoPak Script', indoPakDesc: 'Indian/Pakistani script', requestAccess: 'Request Access',
+            uthmaniScript: 'Uthmani Script', uthmaniDesc: 'Standard Arabic script', explore: 'Explore',
+            tajweedLearning: 'Tajweed Learning', makharij: 'Makharij', makharijDesc: 'Articulation points',
+            madd: 'Madd', maddDesc: 'Elongation rules', ghunnah: 'Ghunnah', ghunnahDesc: 'Nasalization',
+            qalqalah: 'Qalqalah', qalqalahDesc: 'Echo sound rules', learnMore: 'Learn More',
+            hifzProgram: 'Hifz Program', dailyTracker: 'Daily Tracker', trackerDesc: 'Track memorization',
+            startHifz: 'Start Hifz', progressReports: 'Progress Reports', progressDesc: 'View detailed reports',
+            viewReports: 'View Reports', teacherMonitoring: 'Teacher Monitoring', teacherDesc: 'Teacher oversight',
+            connectTeacher: 'Connect Teacher', islamicLibrary: 'Islamic Library', aqeedah: 'Aqeedah',
+            aqeedahDesc: 'Islamic creed books', fiqh: 'Fiqh', fiqhDesc: 'Islamic jurisprudence',
+            seerah: 'Seerah', seerahDesc: 'Prophetic biography', hadith: 'Hadith', hadithDesc: 'Prophetic traditions',
+            duas: 'Duas', duasDesc: 'Daily supplications', browseBooks: 'Browse Books',
+            translationTafseer: 'Translation & Tafseer', urduTranslation: 'Urdu Translation',
+            urduTransDesc: 'Quran with Urdu translation', openTranslation: 'Open Translation',
+            englishTranslation: 'English Translation', engTransDesc: 'Quran with English translation',
+            readTranslation: 'Read Translation', tafseerBooks: 'Tafseer Books', tafseerDesc: 'Commentary & explanation',
+            exploreTafseer: 'Explore Tafseer', audioQuran: 'Audio Quran', surahList: 'Surah List',
+            surahListDesc: 'Complete surah audio', playNow: 'Play Now', downloadAudio: 'Download Audio',
+            downloadDesc: 'Save for offline', download: 'Download', sleepTimer: 'Sleep Timer',
+            sleepTimerDesc: 'Auto-stop playback', setTimer: 'Set Timer', videoAcademy: 'Video Academy',
+            nooraniVideos: 'Noorani Qaida Videos', nooraniVidDesc: 'Video lessons', watchNow: 'Watch Now',
+            tajweedVideos: 'Tajweed Videos', tajweedVidDesc: 'Tajweed video series', learnTajweed: 'Learn Tajweed',
+            kidsClasses: 'Kids Classes', kidsClassDesc: 'Interactive kids learning', enrollChild: 'Enroll Child',
+            feesAdmission: 'Fees & Admission', basicCourse: 'Basic Course', month: 'month',
+            basicDesc: 'Noorani Qaida + Recitation', joinNow: 'Join Now', hifzCourse: 'Hifz Course',
+            hifzFeeDesc: 'Complete Hifz program', enrollHifz: 'Enroll Hifz', familyPlan: 'Family Plan',
+            familyDesc: 'Up to 3 family members', familyEnroll: 'Family Enroll', parentDashboard: 'Parent Dashboard',
+            childProgress: 'Child Progress', childProgressDesc: 'Monitor learning', viewProgress: 'View Progress',
+            attendanceReport: 'Attendance', attendanceDesc: 'Attendance records', checkAttendance: 'Check',
+            teacherFeedback: 'Teacher Feedback', feedbackDesc: 'Weekly feedback', getFeedback: 'Get Feedback',
+            floatText: 'Chat with us', footerQuote: 'The best among you are those who learn the Quran and teach it.'
+          },
+          ur: {
+            home: 'ہوم', nooraniQaida: 'نورانی قاعدہ', mushaf: 'مصحف', tajweed: 'تجوید',
+            hifz: 'حفظ', library: 'کتب خانہ', tafseer: 'تفسیر', audio: 'آڈیو', video: 'ویڈیو',
+            fees: 'فیس', parent: 'والدین', joinWhatsApp: 'واٹس ایپ', heroTitle: 'آن لائن حفظ، تجوید اور اسلامی تعلیم',
+            heroSub: 'حافظ شفیق الرحمن کے ساتھ قرآن سیکھیں', startLearning: 'سیکھنا شروع کریں', freeTrial: 'مفت ٹرائل',
+            enrollNow: 'داخلہ لیں', openNow: 'کھولیں', fullQaidaPDF: 'مکمل قاعدہ پی ڈی ایف',
+            audioPronounce: 'آڈیو تلفظ', hafiziMushaf: 'حافظی مصحف', mushafQuran: 'مصحف قرآن',
+            tajweedLearning: 'تجوید کی تعلیم', hifzProgram: 'حفظ پروگرام', islamicLibrary: 'اسلامی کتب خانہ',
+            translationTafseer: 'ترجمہ و تفسیر', audioQuran: 'آڈیو قرآن', videoAcademy: 'ویڈیو اکیڈمی',
+            feesAdmission: 'فیس و داخلہ', parentDashboard: 'والدین ڈیش بورڈ', floatText: 'ہم سے بات کریں',
+            footerQuote: 'تم میں سے بہترین وہ ہے جو قرآن سیکھے اور سکھائے۔'
+          },
+          ar: {
+            home: 'الرئيسية', nooraniQaida: 'القاعدة النورانية', mushaf: 'المصحف', tajweed: 'التجويد',
+            hifz: 'الحفظ', library: 'المكتبة', tafseer: 'التفسير', audio: 'الصوت', video: 'الفيديو',
+            fees: 'الرسوم', parent: 'ولي الأمر', joinWhatsApp: 'واتساب', heroTitle: 'تعليم الحفظ والتجويد والدراسات الإسلامية',
+            heroSub: 'تعلم القرآن مع حافظ شفيق الرحمن', startLearning: 'ابدأ التعلم', freeTrial: 'تجربة مجانية',
+            enrollNow: 'سجل الآن', openNow: 'افتح', floatText: 'تحدث معنا',
+            footerQuote: 'خيركم من تعلم القرآن وعلمه.'
+          },
+          hi: {
+            home: 'होम', nooraniQaida: 'नूरानी क़ायदा', mushaf: 'मुसहफ़', tajweed: 'तजवीद',
+            hifz: 'हिफ़्ज़', library: 'पुस्तकालय', tafseer: 'तफ़सीर', audio: 'ऑडियो', video: 'वीडियो',
+            fees: 'फ़ीस', parent: 'अभिभावक', joinWhatsApp: 'व्हाट्सएप', heroTitle: 'ऑनलाइन हिफ़्ज़, तजवीद और इस्लामी शिक्षा',
+            heroSub: 'हाफ़िज़ शफ़ीक़ उर रहमान के साथ क़ुरआन सीखें', startLearning: 'सीखना शुरू करें', freeTrial: 'मुफ़्त ट्रायल',
+            enrollNow: 'दाखिला लें', openNow: 'खोलें', floatText: 'हमसे बात करें',
+            footerQuote: 'तुममें से सबसे अच्छा वह है जो क़ुरआन सीखे और सिखाए।'
+          }
+        }
+      }
+    },
+    computed: {
+      whatsappLink() {
+        const msg = encodeURIComponent("Assalamu Alaikum! I want to join Learn Qur'an With Shafiq Academy. Please guide me.");
+        return `https://wa.me/918309261891?text=${msg}`;
+      }
+    },
+    methods: {
+      t(key) {
+        return (this.translations[this.currentLang] && this.translations[this.currentLang][key]) || 
+               (this.translations['en'][key] || key);
+      },
+      setLanguage(lang) {
+        this.currentLang = lang;
+      },
+      toggleDarkMode() {
+        this.darkMode = !this.darkMode;
+        document.body.classList.toggle('dark-mode', this.darkMode);
+      },
+      openBookModal(item) {
+        const contentKey = item.content || item;
+        let bookData;
+        
+        if (typeof contentKey === 'string') {
+          bookData = this.bookContents[contentKey];
+        } else {
+          bookData = contentKey;
+        }
+        
+        if (!bookData) {
+          // Fallback: open WhatsApp
+          window.open(this.whatsappLink, '_blank');
+          return;
+        }
+
+        this.modalTitle = bookData.title || this.t(item.titleKey) || 'Book Viewer';
+        this.modalType = bookData.type || 'pdf';
+        
+        const modalBody = document.getElementById('modalBody');
+        
+        if (this.modalType === 'pdf') {
+          modalBody.innerHTML = `
+            <div class="book-reader ${this.currentLang === 'en' ? 'english' : ''}">
+              ${bookData.text || 'Book content loading...'}
+            </div>
+            <p style="text-align:center; margin-top:12px; color:#888; font-size:0.85rem;">
+              <i class="fas fa-info-circle"></i> For complete book, contact us on WhatsApp
+            </p>
+            <a href="${this.whatsappLink}" target="_blank" class="btn btn-gold" style="align-self:center;">
+              <i class="fab fa-whatsapp"></i> Get Full Book on WhatsApp
+            </a>
+          `;
+        } else if (this.modalType === 'audio') {
+          modalBody.innerHTML = `
+            <div style="text-align:center; padding:20px;">
+              <i class="fas fa-headphones" style="font-size:4rem; color:#c9a23b; margin-bottom:16px;"></i>
+              <h3 style="margin-bottom:16px;">${bookData.title || 'Audio Player'}</h3>
+            </div>
+            <div class="audio-player-bar">
+              <i class="fas fa-play-circle" style="font-size:2rem; color:#0d6b3d;"></i>
+              <audio controls style="flex:1; min-width:200px;">
+                <source src="${bookData.audioUrl || 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'}" type="audio/mpeg">
+                Your browser does not support audio.
+              </audio>
+            </div>
+            <p style="text-align:center; margin-top:12px; color:#888;">
+              <i class="fas fa-download"></i> Download available on request
+            </p>
+            <a href="${this.whatsappLink}" target="_blank" class="btn btn-primary" style="align-self:center;">
+              <i class="fab fa-whatsapp"></i> Request Audio Files
+            </a>
+          `;
+        } else if (this.modalType === 'video') {
+          modalBody.innerHTML = `
+            <div class="video-container">
+              <iframe src="https://www.youtube.com/embed/${bookData.videoId || 'dQw4w9WgXcQ'}" 
+                      frameborder="0" allowfullscreen 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+              </iframe>
+            </div>
+            <p style="text-align:center; margin-top:12px; color:#888;">
+              <i class="fas fa-video"></i> More video lessons available
+            </p>
+            <a href="${this.whatsappLink}" target="_blank" class="btn btn-gold" style="align-self:center;">
+              <i class="fab fa-whatsapp"></i> Get Full Video Course
+            </a>
+          `;
+        }
+        
+        document.getElementById('bookModal').classList.add('active');
+      },
+      closeModal() {
+        document.getElementById('bookModal').classList.remove('active');
+        document.getElementById('modalBody').innerHTML = '';
+      },
+      openMedia(type) {
+        const items = {
+          noorani: this.nooraniBooks[0],
+          mushaf: this.mushafBooks[0],
+          audio: this.audioResources[0],
+          video: this.videoResources[0],
+          tafseer: this.tafseerBooks[0]
+        };
+        if (items[type]) {
+          this.openBookModal(items[type]);
+        }
+      }
+    },
+    mounted() {
+      document.body.classList.remove('dark-mode');
+    }
+  }).mount('#app');
+</script>
+</body>
+</html>
